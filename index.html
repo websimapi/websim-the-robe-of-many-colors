@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Robe of Many Colors</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">The Robe of Many Colors</h1>
+            <p class="subtitle">Touch the robe to discover its magical colors</p>
+        </header>
+        
+        <div class="robe-container">
+            <svg class="robe" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="robeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" class="color-stop-1" />
+                        <stop offset="25%" class="color-stop-2" />
+                        <stop offset="50%" class="color-stop-3" />
+                        <stop offset="75%" class="color-stop-4" />
+                        <stop offset="100%" class="color-stop-5" />
+                    </linearGradient>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge> 
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- Robe shape -->
+                <path class="robe-path" d="M 200 50
+                    C 180 50, 160 70, 160 90
+                    L 160 150
+                    C 140 160, 120 180, 120 200
+                    L 120 400
+                    C 120 420, 110 440, 100 460
+                    L 80 520
+                    C 75 540, 80 560, 100 570
+                    L 150 580
+                    C 170 585, 190 580, 200 570
+                    L 200 570
+                    C 210 580, 230 585, 250 580
+                    L 300 570
+                    C 320 560, 325 540, 320 520
+                    L 300 460
+                    C 290 440, 280 420, 280 400
+                    L 280 200
+                    C 280 180, 260 160, 240 150
+                    L 240 90
+                    C 240 70, 220 50, 200 50 Z"
+                    fill="url(#robeGradient)"
+                    filter="url(#glow)"
+                />
+                
+                <!-- Decorative patterns -->
+                <circle class="pattern-dot" cx="180" cy="200" r="8" />
+                <circle class="pattern-dot" cx="220" cy="180" r="6" />
+                <circle class="pattern-dot" cx="160" cy="250" r="5" />
+                <circle class="pattern-dot" cx="240" cy="230" r="7" />
+                <circle class="pattern-dot" cx="200" cy="300" r="9" />
+                <circle class="pattern-dot" cx="170" cy="350" r="6" />
+                <circle class="pattern-dot" cx="230" cy="370" r="8" />
+                <circle class="pattern-dot" cx="190" cy="420" r="5" />
+                <circle class="pattern-dot" cx="210" cy="450" r="7" />
+            </svg>
+            
+            <div class="color-particles"></div>
+        </div>
+        
+        <div class="controls">
+            <button class="magic-button" id="changeColors">✨ Change Colors</button>
+            <button class="magic-button" id="addParticles">🌟 Add Magic</button>
+            <button class="magic-button" id="resetRobe">🔄 Reset</button>
+        </div>
+        
+        <div class="story-text">
+            <p>In ancient times, there was a robe woven with threads of starlight and dreams. Each color held a different power, and those who wore it could command the very essence of light itself.</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
